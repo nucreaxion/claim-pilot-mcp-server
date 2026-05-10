@@ -20,7 +20,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "claim-pilot-core @ git+https://github.com/claim-pilot/claim-pilot-core.git@main",
+    "claim-pilot-core @ git+https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-core.git@master",
     "fastmcp>=3.0.0",
     "boto3>=1.35.98",
     "pydantic>=2.10.4",
@@ -38,8 +38,8 @@ dev = [
 ]
 
 [project.urls]
-Repository = "https://github.com/claim-pilot/claim-pilot-mcp-server.git"
-Issues = "https://github.com/claim-pilot/claim-pilot-mcp-server/issues"
+Repository = "https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-mcp-server.git"
+Issues = "https://github.com/INSURANCE-AGENTS-PLATFORM/claim-pilot-mcp-server/issues"
 
 [tool.hatch.metadata]
 allow-direct-references = true

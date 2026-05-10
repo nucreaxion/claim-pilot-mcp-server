@@ -2,9 +2,15 @@
 # Claim Pilot MCP Server - Makefile
 # ═══════════════════════════════════════════════════════════════════════════════
 
-.PHONY: help install test test-cov lint format build clean publish run
+.PHONY: help install test test-cov lint format build clean publish run docker docker-build docker-run
 
 .DEFAULT_GOAL := help
+
+-include .env
+export
+
+IMAGE_NAME ?= claim-pilot-mcp-server
+ENV_FILE   ?= $(shell test -f .env && echo .env || echo env.example)
 
 help:
 	@echo ""
@@ -18,7 +24,10 @@ help:
 	@echo "  make format     Format code"
 	@echo "  make build      Build package"
 	@echo "  make clean      Clean build artifacts"
-	@echo "  make run        Run HTTP API server"
+	@echo "  make run        Run HTTP API server (port 8001)"
+	@echo "  make docker-build Build image (GITHUB_TOKEN from .env for private deps)"
+	@echo "  make docker-run   Run container on port 8001"
+	@echo "  make docker       docker-build then docker-run"
 	@echo ""
 
 install:
@@ -57,3 +66,14 @@ publish: build
 
 run:
 	uvicorn claim_pilot_mcp_server.http_api:app --reload --port 8001
+
+docker-build:
+	docker build --build-arg GITHUB_TOKEN=$(GITHUB_TOKEN) -t $(IMAGE_NAME) .
+
+docker-run:
+	docker run --rm --name claim-pilot-mcp \
+		-p 9030:8001 \
+		--env-file $(ENV_FILE) \
+		$(IMAGE_NAME)
+
+docker: docker-build docker-run

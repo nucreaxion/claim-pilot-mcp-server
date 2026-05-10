@@ -60,9 +60,11 @@ fastmcp run claim_pilot_mcp_server.mcp_app:mcp
 
 ## Docker
 
+Private `git+https` dependencies need a PAT as a build-arg (see `Makefile` / `.env`).
+
 ```bash
-docker build -t claim-pilot-mcp-server .
-docker run -p 8001:8001 claim-pilot-mcp-server
+docker build --build-arg GITHUB_TOKEN="$GITHUB_TOKEN" -t claim-pilot-mcp-server .
+docker run -p 8001:8001 --env-file .env claim-pilot-mcp-server
 ```
 
 ## Versioning
